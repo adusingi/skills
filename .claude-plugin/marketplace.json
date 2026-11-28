@@ -1,0 +1,17 @@
+{
+  "name": "adusingi",
+  "owner": {
+    "name": "adusingi",
+    "url": "https://github.com/adusingi"
+  },
+  "description": "adusingi's agent skills, as an installable Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "adusingi-skills",
+      "source": "./",
+      "description": "Agent skills I use every day.",
+      "category": "productivity",
+      "keywords": ["skills", "agents", "cloudflare", "search"]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "adusingi-skills",
+  "version": "0.1.0",
+  "description": "Agent skills I use every day.",
+  "author": {
+    "name": "adusingi",
+    "url": "https://github.com/adusingi"
+  },
+  "repository": "https://github.com/adusingi/skills",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "agents",
+    "cloudflare",
+    "search"
+  ],
+  "skills": [
+    "./skills/web/site-search"
+  ]
+}
