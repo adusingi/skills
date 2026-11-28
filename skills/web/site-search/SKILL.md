@@ -58,10 +58,22 @@ If you drive the browser for this, hand the login and the final confirm click to
 
 Cloudflare creates an AI Search instance `search-for-agents-<ZONE_ID>` in the `default` namespace. Defaults: 100,000 pages, depth 5, sync every 24 h, subdomains off, embedding model `@cf/qwen/qwen3-embedding-0.6b` (fixed at creation). Change the others in AI Search → the instance → **Settings**.
 
+The toggle opens an "Enable Search for Agents" dialog with the namespace and instance name filled in. Keep the defaults; the user clicks **Enable**. The Quick Actions row then shows "Manage Search for Agents instance · Ready".
+
+### Add a rate limit (always)
+
+Every query bills the site owner, and the endpoint needs no token, so cap it in the same session. Security → Security rules → **Rate limiting rules** → Create rule:
+
+- Name: `Rate limit agent search endpoint`
+- Expression (Edit expression): `(http.request.uri.path eq "/.well-known/search")`
+- Characteristics: IP. Requests: `30`. Period: `10 seconds`. Action: `Block`. Duration: `10 seconds`.
+
+The Free plan allows one rate limiting rule and only the 10-second period and duration. If the zone's one rule is taken, ask the user before you change it. The user clicks **Deploy**. Test: about 40 parallel requests, then the next ones return `429`.
+
 ### Verify
 
-1. Wait for the first crawl. See its progress in AI Search → the instance.
-2. `scripts/site-search.sh probe <domain>` exits 0.
+1. Wait for the first crawl. Until it is done, the endpoint returns `503` "Search index is being built". See progress in AI Search → the instance.
+2. `scripts/site-search.sh probe <domain>` exits 0 (the meta tags appear at once, before the index is ready).
 3. Query a phrase that you know is on the site and check that the right page comes first.
 4. Check that pages carry the four meta tags: `curl -s https://<domain>/ | grep 'agent:'` shows `agent:instructions`, `agent:endpoint`, `agent:method`, `agent:documentation`. With Markdown for Agents also on, `Accept: text/markdown` requests get the same data as an `agent:` YAML front-matter block.
 5. Add the domain to `references/sites.md` with today's date, and to the project's docs (RUNBOOK) if the project has them.
